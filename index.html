@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color1: white;
+      --color2: silver;
+      --angle: 0deg;
+      --conic-color1: #bbbbbb;
+      --conic-color2: #f0f0f0;
+    }
+
+    @property --angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    body {
+      background: linear-gradient(to bottom, var(--color1), var(--color2));
+      height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo {
+      font-family: "Ubuntu", sans-serif;
+      font-size: 12vmin;
+      animation: float 7s infinite linear alternate;
+      transition: transform 0.3s;
+      text-shadow: 0 0 12px black
+    }
+
+    @keyframes float {
+      from {
+        transform: translatey(-9px)
+      }
+      to {
+        transform: translatey(9px)
+      }
+    }
+
+    /* outer text */
+    .outer {
+      color: lightseagreen;
+      -webkit-text-stroke: 2px seagreen;
+    }
+
+    /* inner text */
+    .inner {
+      color: gold;
+      -webkit-text-stroke: 2px goldenrod;
+      font-size: 13vmin;
+      animation-delay: 5s;
+    }
+
+    .container {
+      background: #dddddd;
+      width: 95vw;
+      padding: 13px;
+      border-radius: 28px;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 2px;
+      border-radius: inherit;
+      background: conic-gradient(
+        from --angle,
+        var(--conic-color1),
+        var(--conic-color2)
+      );
+      animation: spin 10s infinite linear;
+    }
+
+    @keyframes spin {
+      to {
+        --angle: 1turn
+      }
+    }
+
+    #button {
+      width: 90vw;
+      font-size: 5vmin;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 800;
+      border: none;
+      border-radius: 20px;
+      margin: 10px;
+      transition: transform 0.4s;
+      height: 10vh;
+    }
+
+    /* .play::after,
+    .wardrobe::after,
+    .account::after,
+    .shop::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(transparent, #ffffff60, transparent);
+      transform: skewx(-20deg);
+      animation: shine 3s ease-in-out infinite;
+    } */
+
+    @keyframes shine {
+      0%, 55% {
+        left: -60%;
+      }
+      100% {
+        left: 140%;
+      }
+    }
+
+    #button:nth-child(2) {
+      background: linear-gradient(120deg, dodgerblue, blue, dodgerblue);
+      color: white;
+    }
+
+    #button:nth-child(1) {
+      background: linear-gradient(120deg, springgreen, lime, mediumspringgreen)
+    }
+
+    #button:nth-child(3) {
+      background: linear-gradient(120deg, magenta, indigo, magenta);
+      color: white;
+    }
+
+    #button:nth-child(4) {
+      background: linear-gradient(#e8566f, #ff4444, #e8566f)
+    }
+
+    #button:hover {
+      transform: translatey(-9px);
+    }
+  </style>
+</head>
+<body>
+  <!-- logo -->
+  <div class="logo">
+    <span class="outer">Program</span><span class="inner">RP</span>
+  </div>
+
+  <div class="container">
+    <div class="buttons">
+      <button class="play" id="button">play</button>
+      <button class="account" id="button">account</button>
+      <button class="wardrobe" id="button">wardrobe</button>
+      <button class="shop" id="button">shop</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
+    integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  </script>
+  <script>
+    setInterval(() => {
+      // dark mode
+      $(":root").css({
+        "--color1":       (localStorage.mode ?? false) ? "#151515" : "white",
+        "--color2":       (localStorage.mode ?? false) ? "#050505" : "silver",
+        "--conic-color1": (localStorage.mode ?? false) ? "#222222" : "#bbbbbb",
+        "--conic-color2": (localStorage.mode ?? false) ? "#5a5a5a" : "#f0f0f0"
+      });
+    }, 1);
+  </script>
+</body>
+</html>
